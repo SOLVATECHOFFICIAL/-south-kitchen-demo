@@ -1,1 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>South Kitchen & Lounge | Abeokuta</title>
+  <style>
+    /* --- CORE VARIABLES & STYLES --- */
+    :root {
+      --primary: #e65100;
+      --primary-dark: #bf360c;
+      --secondary: #121212;
+      --surface: #1e1e1e;
+      --accent: #25d366;
+      --bg: #f4f5f7;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); line-height: 1.5; padding-bottom: 90px; }
+
+    /* --- NAVIGATION --- */
+    header {
+      background: var(--secondary);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .brand { color: var(--primary); font-weight: 800; font-size: 1.2rem; letter-spacing: 1px; }
+    .header-cta {
+      background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 20px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* --- HERO --- */
+    .hero {
+      background: linear-gradient(rgba(18,18,18,0.75), rgba(18,18,18,0.88)), 
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: #fff; text-align: center; padding: 50px 20px 40px;
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; color: #fff; }
+    .hero p { color: #d1d5db; font-size: 0.95rem; max-width: 500px; margin: 0 auto 20px; }
+    .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,0.15); backdrop-filter: blur(5px); padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* --- CATEGORY TABS --- */
+    .main-container { max-width: 1100px; margin: -20px auto 0; padding: 0 15px; }
+    .tabs-wrapper { display: flex; gap: 10px; overflow-x: auto; padding: 10px 5px 20px; scrollbar-width: none; }
+    .tabs-wrapper::-webkit-scrollbar { display: none; }
+    .tab {
+      background: #fff; border: 1px solid #e5e7eb; padding: 10px 20px; border-radius: 30px;
+      font-weight: 700; font-size: 0.85rem; color: var(--text-main); cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* --- SECTION TITLES --- */
+    .section-head { font-size: 1.4rem; font-weight: 800; margin: 30px 0 15px; display: flex; align-items: center; gap: 10px; }
+    .section-head::after { content: ''; flex: 1; height: 2px; background: #e5e7eb; }
+
+    /* --- MENU GRID --- */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .card-img-wrap { position: relative; height: 190px; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; }
+    .card-price { position: absolute; bottom: 12px; right: 12px; background: var(--secondary); color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 8px; font-size: 0.85rem; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; }
+    .card-actions { display: flex; gap: 10px; }
+    .add-btn { background: var(--secondary); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; flex: 1; font-size: 0.85rem; }
+    .wa-btn { background: var(--accent); color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; text-align: center; flex: 1; font-size: 0.85rem; }
+
+    /* --- LIVE CART / CALCULATOR --- */
+    .cart-box {
+      background: var(--secondary); color: #fff; border-radius: var(--radius); padding: 20px; margin: 40px 0;
+      box-shadow: var(--shadow);
+    }
+    .cart-box h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .cart-items { margin-bottom: 15px; font-size: 0.9rem; max-height: 150px; overflow-y: auto; }
+    .cart-item-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .cart-total { font-size: 1.1rem; font-weight: 800; text-align: right; margin-bottom: 15px; color: #fff; }
+    .checkout-btn {
+      background: var(--accent); color: #fff; text-align: center; display: block; padding: 12px; border-radius: 10px;
+      text-decoration: none; font-weight: 800; width: 100%; border: none; font-size: 0.95rem; cursor: pointer;
+    }
+
+    /* --- INFO & REVIEWS --- */
+    .info-card { background: #fff; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 30px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+    .info-item h4 { color: var(--primary); font-size: 1rem; margin-bottom: 5px; }
+    .info-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+    .review-card { background: #fff; padding: 18px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .stars { color: #f59e0b; margin-bottom: 6px; font-size: 0.9rem; }
+    .review-text { font-size: 0.85rem; font-style: italic; margin-bottom: 8px; }
+    .reviewer { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+
+    /* --- STICKY BOTTOM BAR --- */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--secondary); padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .sticky-info { color: #fff; font-size: 0.8rem; }
+    .sticky-info span { display: block; font-weight: 800; color: var(--primary); font-size: 0.95rem; }
+    .sticky-action { background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 25px; text-decoration: none; font-weight: 800; font-size: 0.85rem; }
+
+    footer { text-align: center; padding: 20px; font-size: 0.75rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">SOUTH KITCHEN & LOUNGE</div>
+    <a href="https://wa.me/2347033962957" class="header-cta">💬 Order on WhatsApp</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>South Kitchen & Lounge</h1>
+    <p>Premium Dining, Native Soups, Pizzas & Chilled Cocktails in Abeokuta.</p>
+    <div class="badges">
+      <span class="badge">⏰ 7:00 AM – 9:00 PM</span>
+      <span class="badge">🚴 Fast Doorstep Delivery</span>
+      <span class="badge">📍 Abeokuta</span>
+    </div>
+  </section>
+
+  <!-- MAIN MENU CONTAINER -->
+  <div class="main-container">
+
+    <!-- TABS -->
+    <div class="tabs-wrapper">
+      <button class="tab active" onclick="filterCategory('all', this)">All Items</button>
+      <button class="tab" onclick="filterCategory('rice', this)">Rice & Native</button>
+      <button class="tab" onclick="filterCategory('swallow', this)">Soups & Swallow</button>
+      <button class="tab" onclick="filterCategory('pizza', this)">Pizzas & Grills</button>
+      <button class="tab" onclick="filterCategory('drinks', this)">Drinks & Cocktails</button>
+    </div>
+
+    <h2 class="section-head">Our Menu</h2>
+
+    <!-- GRID -->
+    <div class="menu-grid">
+
+      <!-- ITEM 1 -->
+      <div class="card" data-cat="rice">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Smoky Jollof">
+          <span class="card-price">₦3,500</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Smoky Party Jollof & Chicken</h3>
+            <p class="card-desc">Served with fried plantain, coleslaw, and quarter chicken.</p>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addToCart('Smoky Party Jollof', 3500)">+ Add to Bill</button>
+            <a href="https://wa.me/2347033962957?text=I%20want%20to%20order:%20Smoky%20Party%20Jollof" class="wa-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="card" data-cat="swallow">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Seafood Okra">
+          <span class="card-price">₦5,500</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Special Seafood Okra Soup</h3>
+            <p class="card-desc">Loaded with crab, fresh fish, prawns, and swallow of choice.</p>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addToCart('Seafood Okra Soup', 5500)">+ Add to Bill</button>
+            <a href="https://wa.me/2347033962957?text=I%20want%20to%20order:%20Seafood%20Okra%20Soup" class="wa-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="card" data-cat="pizza">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" class="card-img" alt="BBQ Pizza">
+          <span class="card-price">₦6,000</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Loaded BBQ Chicken Pizza</h3>
+            <p class="card-desc">Crispy crust, extra cheese, sweet BBQ sauce, and spicy chicken.</p>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addToCart('BBQ Chicken Pizza', 6000)">+ Add to Bill</button>
+            <a href="https://wa.me/2347033962957?text=I%20want%20to%20order:%20BBQ%20Chicken%20Pizza" class="wa-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="card" data-cat="swallow">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Egusi Soup">
+          <span class="card-price">₦4,500</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Assorted Egusi & Goat Meat</h3>
+            <p class="card-desc">Thick, well-seasoned Egusi served with tender goat meat.</p>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addToCart('Egusi Soup & Goat Meat', 4500)">+ Add to Bill</button>
+            <a href="https://wa.me/2347033962957?text=I%20want%20to%20order:%20Egusi%20Soup" class="wa-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="card" data-cat="rice">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Fried Rice">
+          <span class="card-price">₦3,800</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Chef Special Fried Rice</h3>
+            <p class="card-desc">Savory fried rice cooked with fresh veggies and grilled turkey.</p>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addToCart('Special Fried Rice', 3800)">+ Add to Bill</button>
+            <a href="https://wa.me/2347033962957?text=I%20want%20to%20order:%20Special%20Fried%20Rice" class="wa-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 6 -->
+      <div class="card" data-cat="drinks">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Tropical Cocktail">
+          <span class="card-price">₦2,500</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Signature Chilled Cocktail</h3>
+            <p class="card-desc">Freshly blended tropical fruits with a refreshing splash of soda.</p>
+          </div>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addToCart('Signature Cocktail', 2500)">+ Add to Bill</button>
+            <a href="https://wa.me/2347033962957?text=I%20want%20to%20order:%20Signature%20Cocktail" class="wa-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LIVE CART CALCULATOR BOX -->
+    <div class="cart-box">
+      <h3>
+        <span>🛒 Order Total Calculator</span>
+        <span style="font-size: 0.8rem; color: #aaa; cursor: pointer;" onclick="clearCart()">Clear All</span>
+      </h3>
+      <div class="cart-items" id="cartItems">
+        <p style="color: #aaa; font-style: italic;">Tap "+ Add to Bill" on any dish above to build your order total instantly.</p>
+      </div>
+      <div class="cart-total">Total: ₦<span id="cartTotal">0</span></div>
+      <button class="checkout-btn" onclick="sendFullOrder()">Send Selected Order via WhatsApp 🚀</button>
+    </div>
+
+    <!-- INFO CARD -->
+    <div class="info-card">
+      <div class="info-grid">
+        <div class="info-item">
+          <h4>📍 Location</h4>
+          <p>Abeokuta, Ogun State</p>
+        </div>
+        <div class="info-item">
+          <h4>🕒 Operating Hours</h4>
+          <p>Mon - Sun: 7:00 AM – 9:00 PM</p>
+        </div>
+        <div class="info-item">
+          <h4>⚡ Rapid Delivery</h4>
+          <p>Hot, fresh delivery straight to your door.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <h2 class="section-head">What Customers Say</h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Their Jollof rice and grilled chicken is top notch! Delivery was super fast."</p>
+        <p class="reviewer">- Tobi A.</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Clean lounge atmosphere and the seafood okra soup is 10/10."</p>
+        <p class="reviewer">- Funmi M.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 South Kitchen & Lounge Abeokuta. Designed for smooth WhatsApp ordering.</p>
+  </footer>
+
+  <!-- STICKY MOBILE BAR -->
+  <div class="sticky-bar">
+    <div class="sticky-info">
+      Need quick delivery?
+      <span>WhatsApp Order Line</span>
+    </div>
+    <a href="https://wa.me/2347033962957?text=Hello,%20I'd%20like%20to%20place%20an%20order" class="sticky-action">Order Now</a>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // CATEGORY FILTER
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // LIVE CART SYSTEM
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      total = 0;
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartContainer = document.getElementById('cartItems');
+      const totalDisplay = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p style="color: #aaa; font-style: italic;">Tap "+ Add to Bill" on any dish above to build your order total instantly.</p>';
+      } else {
+        cartContainer.innerHTML = cart.map(item => `
+          <div class="cart-item-row">
+            <span>${item.name}</span>
+            <span>₦${item.price.toLocaleString()}</span>
+          </div>
+        `).join('');
+      }
+
+      totalDisplay.innerText = total.toLocaleString();
+    }
+
+    function sendFullOrder() {
+      if (cart.length === 0) {
+        alert("Please add at least one dish to your bill before checking out!");
+        return;
+      }
+
+      let itemList = cart.map(i => `- ${i.name} (₦${i.price.toLocaleString()})`).join('%0A');
+      let message = `Hello South Kitchen & Lounge! I'd like to place an order:%0A%0A${itemList}%0A%0ATotal Bill: ₦${total.toLocaleString()}`;
+      
+      window.location.href = `https://wa.me/2347033962957?text=${message}`;
+    }
+  </script>
+
+</body>
+</html>
 
